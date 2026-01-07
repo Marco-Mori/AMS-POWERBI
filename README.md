@@ -325,5 +325,6 @@ Sviluppato utilizzando:
 ---
 
 **Power BI Access Manager** - Gestione centralizzata e semplificata degli accessi Power BI
-#   A M S - P O W E R B I  
+#   A M S - P O W E R B I 
+ 
  
