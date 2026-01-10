@@ -151,6 +151,14 @@ class PowerBIManagerGUI:
         ttk.Entry(search_frame, textvariable=self.ws_search_var).pack(
             side=tk.LEFT, fill=tk.X, expand=True, padx=(5, 0))
 
+        # Checkbox per workspace personali
+        filter_frame = ttk.Frame(left_frame)
+        filter_frame.pack(fill=tk.X, pady=(0, 5))
+        self.show_personal_ws_var = tk.BooleanVar(value=False)
+        ttk.Checkbutton(filter_frame, text="Mostra workspace personali (My Workspace)",
+                       variable=self.show_personal_ws_var,
+                       command=self.filter_workspaces).pack(anchor=tk.W)
+
         # Treeview workspace con checkbox
         ws_frame = ttk.Frame(left_frame)
         ws_frame.pack(fill=tk.BOTH, expand=True)
@@ -438,16 +446,24 @@ class PowerBIManagerGUI:
         self.ws_tree.delete(*self.ws_tree.get_children())
 
         search_term = self.ws_search_var.get().lower()
+        show_personal = self.show_personal_ws_var.get()
 
         for ws in self.workspaces:
             name = ws.get('name', 'N/A')
+            ws_type = ws.get('type', 'Workspace')
+
+            # Filtra workspace personali se il checkbox non è selezionato
+            if not show_personal and ws_type == 'PersonalGroup':
+                continue
+
+            # Filtra per testo di ricerca
             if search_term and search_term not in name.lower():
                 continue
 
             self.ws_tree.insert('', tk.END, values=(
                 ws.get('id', 'N/A'),
                 name,
-                ws.get('type', 'Workspace')
+                ws_type
             ))
 
     def filter_workspaces(self, *args):
